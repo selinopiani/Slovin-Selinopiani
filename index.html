@@ -1,0 +1,108 @@
+
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <title>PROGRAM</title>
+    <title>Menghitung Sampel - Rumus Slovin</title>
+    <style>
+        body {
+            font-family:'Times New Roman', Times, serif;
+            background: linear-gradient(120deg, #a8c9fe, #c2e9fb);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgb(253, 251, 251);
+            width: 415px;
+            padding: 30px;
+            border-radius: 11px;
+            box-shadow: 0 10px 25px rgba(173, 33, 33, 0.15);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 0px;
+        }
+
+        .rumus {
+            background: #f1f7ff;
+            padding: 11px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            background: #4273db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #367fe4;
+        }
+
+        .hasil {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>PROGRAM</h2>  
+    <h2>Perhitungan Jumlah Sampel</h2>
+    <h3>Rumus Slovin</h3>
+
+    <div class="rumus">
+    
+        <strong> R = n = N / (1 + N × e²)</strong><br>
+        n = jumlah sampel<br>
+        N = jumlah populasi<br>
+        e = tingkat kesalahan (contoh: 0.05 atau 0.1)
+    </div>
+
+    <input type="number" id="populasi" placeholder="Masukkan jumlah populasi (N)">
+    <input type="number" step="0.01" id="error" placeholder="Masukkan tingkat kesalahan (e)">
+
+    <button onclick="hitungSlovin()">Hitung Sampel</button>
+
+    <div class="hasil" id="hasil"></div>
+</div>
+
+<script>
+    function hitungSlovin() {
+        let N = document.getElementById("populasi").value;
+        let e = document.getElementById("error").value;
+
+        if (N === "" || e === "" || N <= 0 || e <= 0) {
+            alert("Masukkan nilai N dan e yang valid!");
+            return;
+        }
+
+        let n = N / (1 + N * Math.pow(e, 2));
+        document.getElementById("hasil").innerHTML =
+            "Jumlah Sampel (n) = " + Math.round(n);
+    }
+</script>
+
+</body>
+</html>
